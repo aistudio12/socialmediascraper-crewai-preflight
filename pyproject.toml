@@ -1,0 +1,27 @@
+[project]
+name = "socialmediascraper-preflight-flow"
+version = "0.1.0"
+description = "CrewAI Flow: inspect and preview social-data requests over MCP before human review"
+requires-python = ">=3.11,<3.14"
+authors = [{name = "Rui Hua", email = "rhua4070@gmail.com"}]
+license = "MIT"
+dependencies = ["crewai==1.15.47", "mcp>=1.30.0,<2"]
+
+[project.urls]
+Homepage = "https://socialmediascraper.org/"
+Repository = "https://github.com/aistudio12/socialmediascraper-crewai-preflight"
+
+[project.scripts]
+kickoff = "social_preflight.main:kickoff"
+plot = "social_preflight.main:plot"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/social_preflight"]
+
+[tool.crewai]
+type = "flow"
+project_id = "aa174059-61f0-4d31-80ed-fc0c901fd05a"
