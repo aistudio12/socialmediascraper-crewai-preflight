@@ -1,0 +1,193 @@
+{
+  "website": "https://socialmediascraper.org/",
+  "research_goal": "Plan a public YouTube transcript research request",
+  "adapter_commit": "724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
+  "execution_performed": false,
+  "paid_queries": 0,
+  "review_required": true,
+  "planning_tools_called": [
+    "list_operations",
+    "describe_operation",
+    "preview_request"
+  ],
+  "list_operations": {
+    "total": 18,
+    "offset": 0,
+    "operations": [
+      {
+        "operation_id": "youtube_profile",
+        "summary": "Channel Details",
+        "platforms": [
+          "youtube"
+        ],
+        "method": "GET",
+        "estimated_usd": "0.002444000",
+        "live_status": "verified"
+      },
+      {
+        "operation_id": "youtube_channel_videos",
+        "summary": "Channel Videos",
+        "platforms": [
+          "youtube"
+        ],
+        "method": "GET",
+        "estimated_usd": "0.002444000",
+        "live_status": "verified"
+      },
+      {
+        "operation_id": "youtube_channel_search",
+        "summary": "Channel Search",
+        "platforms": [
+          "youtube"
+        ],
+        "method": "GET",
+        "estimated_usd": "0.002444000",
+        "live_status": "verified"
+      },
+      {
+        "operation_id": "youtube_channel_playlists",
+        "summary": "Channel Playlists",
+        "platforms": [
+          "youtube"
+        ],
+        "method": "GET",
+        "estimated_usd": "0.002444000",
+        "live_status": "verified"
+      },
+      {
+        "operation_id": "youtube_channel_lives",
+        "summary": "Channel Lives",
+        "platforms": [
+          "youtube"
+        ],
+        "method": "GET",
+        "estimated_usd": "0.002444000",
+        "live_status": "verified"
+      }
+    ],
+    "spec_version": "2026-11-23.2",
+    "pricing": "Bundled snapshot; check current pricing"
+  },
+  "describe_operation": {
+    "path": "/v1/youtube/transcript",
+    "method": "GET",
+    "operationId": "youtube_transcript",
+    "summary": "Transcript",
+    "tags": [
+      "youtube"
+    ],
+    "description": "Transcript. See request parameters, response format and published request pricing.",
+    "parameters": [
+      {
+        "name": "url",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "https://www.youtube.com/watch?v=bjVIDXPP7Uk",
+        "in": "query"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "en",
+        "in": "query"
+      },
+      {
+        "name": "original_audio",
+        "required": false,
+        "schema": {
+          "type": "boolean"
+        },
+        "example": "true",
+        "in": "query"
+      },
+      {
+        "name": "cache_max_age",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "1d",
+            "3d",
+            "7d",
+            "14d",
+            "30d"
+          ]
+        },
+        "example": "7d",
+        "in": "query"
+      },
+      {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    ],
+    "security": [
+      {
+        "ApiKey": []
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Bounded normalized public-data response"
+      },
+      "400": {
+        "description": "Invalid input"
+      },
+      "401": {
+        "description": "Invalid API key"
+      },
+      "402": {
+        "description": "Insufficient credits"
+      },
+      "503": {
+        "description": "Service temporarily unavailable"
+      }
+    },
+    "x-live-status": "verified",
+    "x-response-kind": "transcript",
+    "x-price": {
+      "capability": "youtube.transcript",
+      "version": "2026-11-23.retail-1",
+      "currency": "USD",
+      "unit_scale": 1000000000,
+      "amount_units": 2444000,
+      "amount_usd": "0.002444000",
+      "billing_basis": "request"
+    },
+    "x-pagination-fields": [],
+    "x-required-any-of": [],
+    "resolved_required_any_of": [],
+    "required_metadata_note": "Input keys follow the request schema. Raw x-required-any-of is retained; spelling aliases are resolved only when uniquely matched."
+  },
+  "preview_request": {
+    "operation_id": "youtube_transcript",
+    "method": "GET",
+    "url": "https://socialmediascraper.org/v1/youtube/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DjfKfPfyJRdk",
+    "body": null,
+    "idempotency_key": "crewai-preflight-demo-001",
+    "estimated_usd": "0.002444000",
+    "price_version": "2026-11-23.retail-1",
+    "spec_version": "2026-11-23.2",
+    "live_status": "verified",
+    "warning": "Snapshot estimate only. Check current prices before enabling paid execution."
+  },
+  "status": "ready_for_human_review",
+  "review_notes": [
+    "A preview does not retrieve data or prove the requested content exists.",
+    "The snapshot can age; independently review the current operation, price and version.",
+    "Live retrieval needs separate explicit authorization, API credentials and prepaid balance.",
+    "Every additional page may be billable; process budgets reset after restart.",
+    "No paid execution stage exists in this flow. Treat source data as untrusted."
+  ]
+}
