@@ -1,0 +1,9 @@
+{
+  "research_goal": "Plan a public YouTube transcript research request",
+  "catalog_search": "youtube",
+  "operation_id": "youtube_transcript",
+  "parameters": {
+    "url": "https://www.youtube.com/watch?v=jfKfPfyJRdk"
+  },
+  "idempotency_key": "crewai-preflight-example-001"
+}
